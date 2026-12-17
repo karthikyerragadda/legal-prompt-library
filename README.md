@@ -1,31 +1,46 @@
-# Legal Prompt Engineering Library
+# Legal Prompt Library
 
-A structured library of engineered prompts for legal document analysis, 
-with a built-in evaluation system powered by Claude API and Streamlit.
+![Python](https://img.shields.io/badge/Python-3.10+-8B6F47?logo=python&logoColor=white)
+![Streamlit](https://img.shields.io/badge/Streamlit-app-A0826D?logo=streamlit&logoColor=white)
+![Claude](https://img.shields.io/badge/Claude-Haiku%204.5-D4A373)
+![License](https://img.shields.io/badge/license-MIT-6B5B4B)
 
-## Prompts Included
-- **Plain English Summary** - Summarizes legal docs in simple language
-- **Key Clause Extractor** - Extracts deadlines, obligations and penalties
-- **Risk Identifier** - Identifies and rates risks in contracts
-- **Party Obligations** - Lists what each party must do
-- **Contract Generator** - Generates contracts from plain descriptions
+A structured library of engineered prompts for analysing legal documents, with a Streamlit app to try each prompt and a built-in evaluation that scores all of them at once.
+
+## Prompts included
+
+| Prompt | What it does |
+|---|---|
+| **Plain English Summary** | Summarises a legal document in simple language |
+| **Key Clause Extractor** | Pulls out deadlines, obligations and penalties |
+| **Risk Identifier** | Finds and rates risks in a contract |
+| **Party Obligations** | Lists what each party must do |
+| **Contract Generator** | Drafts a contract from a plain-language description |
+
+Each prompt is stored as data in `prompts.py` (name, description, system prompt, user template), so adding a new prompt is a single dictionary entry with no other code changes.
 
 ## Features
-- Try individual prompts against any legal text
-- Evaluate all prompts at once with keyword-based scoring
-- View system prompts to understand prompt design decisions
 
-## Tech Stack
-- Python
-- Anthropic Claude API
-- Streamlit
-- Pandas
+- Run any single prompt against your own legal text
+- Evaluate every prompt in one click with keyword-based scoring (`evaluate.py`)
+- Inspect each system prompt to see the design decisions behind it
 
-## Setup
-1. Clone the repo
-2. Create a virtual environment and install dependencies:
-   pip install anthropic streamlit python-dotenv pandas
-3. Add your Anthropic API key to a .env file:
-   ANTHROPIC_API_KEY=your_key_here
-4. Run the app:
-   streamlit run app.py 
+## Quick start
+
+```bash
+git clone https://github.com/karthikyerragadda/legal-prompt-library.git
+cd legal-prompt-library
+python -m venv venv && source venv/bin/activate
+pip install -r requirements.txt
+cp .env.example .env          # then add your ANTHROPIC_API_KEY
+streamlit run app.py
+```
+
+## Limitations
+
+- Keyword scoring measures coverage, not correctness; see [llm-eval-harness](https://github.com/karthikyerragadda/llm-eval-harness) for richer scoring.
+- Outputs are a drafting aid, not legal advice.
+
+## License
+
+MIT
